@@ -1,0 +1,15 @@
+<!-- product_list.html -->
+<ul>
+    {% for item in items %}
+        <li class="{% if item.url == request.path %}active{% endif %}">
+            {% if item.view_name %}
+                <a href="{% url item.view_name %}">{{ item.title }}</a>
+            {% else %}
+                <span>{{ item.title }}</span>
+            {% endif %}
+            {% if item.children.all %}
+                {% include 'menu/menu.html' with items=item.children.all %}
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
